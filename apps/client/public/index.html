@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eddaheim Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="character-setup">
+        <form id="character-form">
+          <p class="eyebrow">Account</p>
+          <h1 id="auth-title">Login</h1>
+          <div id="login-panel">
+            <label>
+              Username
+              <input id="login-username" name="username" maxlength="32" autocomplete="username" />
+            </label>
+            <label>
+              Password
+              <input id="login-password" name="password" maxlength="128" type="password" autocomplete="current-password" />
+            </label>
+            <button id="login-submit" type="button">Login</button>
+            <button id="show-register" type="button">Register New Account</button>
+          </div>
+          <div id="register-panel" class="hidden">
+            <label>
+              Username
+              <input id="register-username" name="registerUsername" maxlength="32" autocomplete="username" />
+            </label>
+            <label>
+              Password
+              <input id="register-password" name="registerPassword" maxlength="128" type="password" autocomplete="new-password" />
+            </label>
+            <label>
+              Confirm Password
+              <input id="register-confirm-password" name="confirmPassword" maxlength="128" type="password" autocomplete="new-password" />
+            </label>
+            <label>
+              Access Code
+              <input id="access-code" name="accessCode" maxlength="64" autocomplete="off" />
+            </label>
+            <button id="register-submit" type="button">Create Account</button>
+            <button id="back-login" type="button">Back to Login</button>
+          </div>
+          <div id="character-list-panel" class="hidden">
+            <div id="character-list"></div>
+            <button id="show-create-character" type="button">+ New Character</button>
+            <button id="logout-account" type="button">Logout</button>
+          </div>
+          <div id="create-character-panel" class="hidden">
+            <label>
+              Name
+              <input id="character-name" name="name" maxlength="18" value="Ari" autocomplete="off" />
+            </label>
+            <div class="setup-grid">
+              <label>
+                Gender
+                <select id="character-gender" name="gender">
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                </select>
+              </label>
+              <label>
+                Faction
+                <select id="character-faction" name="faction">
+                  <option value="Human">Human</option>
+                  <option value="Demon">Demon</option>
+                </select>
+              </label>
+              <label>
+                Class
+                <select id="character-job" name="job">
+                  <option value="Swordsman">Swordsman</option>
+                  <option value="Archer">Archer</option>
+                  <option value="Mage">Mage</option>
+                  <option value="Acolyte">Acolyte</option>
+                </select>
+              </label>
+            </div>
+            <div id="class-preview"></div>
+            <button id="create-character-submit" type="button">Create Character</button>
+            <button id="back-character-list" type="button">Back</button>
+          </div>
+          <p id="auth-status" class="muted"></p>
+        </form>
+      </section>
+      <section id="game-shell">
+        <canvas id="game" width="1280" height="720" aria-label="Eddaheim game canvas"></canvas>
+        <aside id="side-panel">
+          <div>
+            <p class="eyebrow">Eddaheim Prototype</p>
+            <h1>Human / Demon Co-op</h1>
+          </div>
+          <div class="panel-card">
+            <h2>Controls</h2>
+            <p><b>Left click</b> move / select target</p>
+            <p><b>1</b> basic attack</p>
+            <p><b>2</b> class skill</p>
+            <p><b>Z</b> use potion</p>
+            <p><b>3</b> revive ally</p>
+            <p><b>E</b> talk to quest NPC</p>
+            <p><b>R</b> respawn with penalty</p>
+            <p><b>4</b> build wall</p>
+            <p><b>5</b> build turret</p>
+            <p><b>B</b> open shop</p>
+            <p><b>F</b> switch faction</p>
+            <p><b>P</b> PvP zone info</p>
+          </div>
+          <div class="panel-card" id="status-panel"></div>
+          <div class="panel-card" id="quest-panel"></div>
+          <div class="panel-card" id="party-panel">
+            <h2>Party</h2>
+            <p id="party-info">No party.</p>
+            <div class="party-actions">
+              <button id="create-party" type="button">Create</button>
+              <input id="party-code" maxlength="6" placeholder="Code" autocomplete="off" />
+              <button id="join-party" type="button">Join</button>
+              <button id="leave-party" type="button">Leave</button>
+            </div>
+          </div>
+          <div class="panel-card" id="inventory-panel"></div>
+          <div class="panel-card" id="log-panel">
+            <h2>Battle Log</h2>
+            <div id="log"></div>
+          </div>
+        </aside>
+      </section>
+      <section id="hud">
+        <div id="party"></div>
+        <div id="target"></div>
+        <div id="hotbar"></div>
+      </section>
+      <dialog id="shop">
+        <form method="dialog">
+          <header>
+            <h2>Rune Market</h2>
+            <button value="close" aria-label="Close shop">x</button>
+          </header>
+          <div class="shop-grid" id="shop-grid"></div>
+        </form>
+      </dialog>
+      <dialog id="quest-dialog">
+        <form method="dialog">
+          <header>
+            <h2 id="quest-dialog-title">Quest</h2>
+            <button value="close" aria-label="Close quest">x</button>
+          </header>
+          <div id="quest-dialog-body"></div>
+        </form>
+      </dialog>
+      <dialog id="downed-dialog">
+        <form method="dialog">
+          <header>
+            <h2>Downed</h2>
+          </header>
+          <p id="downed-copy">Wait for a nearby ally to revive you or respawn with penalty.</p>
+          <div class="dialog-actions">
+            <button id="downed-wait" value="wait">Wait Revive</button>
+            <button id="downed-respawn" type="button">Respawn with Penalty</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <script src="./data/game-data.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>

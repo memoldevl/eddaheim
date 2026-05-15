@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eddaheim 3D Client Foundation</title>
+    <link rel="stylesheet" href="./three-styles.css" />
+  </head>
+  <body>
+    <main id="three-app">
+      <section id="three-viewport" aria-label="Eddaheim 3D isometric viewport"></section>
+      <aside id="three-panel">
+        <p class="eyebrow">Eddaheim 3D Foundation</p>
+        <h1>Three.js Isometric Client</h1>
+        <div class="panel-card">
+          <h2>Status</h2>
+          <p id="network-status">Connecting...</p>
+          <p id="scene-status">Loading scene...</p>
+        </div>
+        <div class="panel-card">
+          <h2>Controls</h2>
+          <p><b>Click ground</b> move</p>
+          <p><b>Click unit</b> select target</p>
+          <p><b>Drag</b> orbit camera</p>
+          <p><b>Wheel</b> zoom</p>
+          <p><b>R</b> reset camera</p>
+        </div>
+        <div class="panel-card">
+          <h2>Target</h2>
+          <p id="target-status">No target selected.</p>
+        </div>
+        <div class="panel-card">
+          <h2>Snapshot</h2>
+          <p id="snapshot-status">Waiting for server snapshot.</p>
+        </div>
+        <a class="legacy-link" href="./">Back to 2D prototype</a>
+      </aside>
+    </main>
+    <script src="./data/game-data.js"></script>
+    <script type="module" src="./three-main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "eddaheim-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "2.5D online co-op RPG prototype for Human vs Demon gameplay.",
+  "scripts": {
+    "dev": "node apps/server/server.js",
+    "start": "node apps/server/server.js",
+    "check": "node --check apps/server/server.js && node --check apps/server/env.js && node --check apps/server/auth.js && node --check apps/server/net.js && node --check apps/server/world.js && node --check apps/server/combat.js && node --check apps/server/inventory.js && node --check apps/server/store.js && node --check apps/server/stores/json-character-store.js && node --check apps/server/stores/postgres-character-store.js && node --check apps/server/stores/memory-auth-store.js && node --check apps/server/stores/postgres-auth-store.js && node --check apps/server/utils.js && node --check apps/client/public/main.js && node --check apps/client/public/three-main.js && node --check packages/game-data/index.js && node --check packages/shared/index.js && node --check scripts/sync-data.js && node --check scripts/sync-unity-maps.js && node --check scripts/generate-access-codes.js",
+    "generate:access-codes": "node scripts/generate-access-codes.js",
+    "sync:data": "node scripts/sync-data.js",
+    "sync:unity-maps": "node scripts/sync-unity-maps.js && node scripts/sync-data.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "dependencies": {
+    "pg": "^8.20.0",
+    "three": "^0.184.0"
+  }
+}

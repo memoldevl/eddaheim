@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.git
+.idea
+apps/EddaheimUnityClient/Library
+apps/EddaheimUnityClient/Temp
+apps/EddaheimUnityClient/Obj
+apps/EddaheimUnityClient/Build
+apps/EddaheimUnityClient/Builds
+apps/EddaheimUnityClient/Logs
+apps/EddaheimUnityClient/UserSettings
+apps/server/data/*.tmp
